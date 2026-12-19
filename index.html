@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartela 2027: carro e setup</title>
+<meta name="claude:search" content="Cartela de economia com 100 envelopes de R$ 1 a R$ 100, somando R$ 5.050. Cada número é marcado como Carro ou Setup, com total guardado, quanto falta para cada objetivo, progresso e meta acumulada mês a mês de 2027. Parecido com o desafio dos 100 envelopes.">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--ink:#14212b;--mute:#5b6b78;--line:#c9d1d9;--carro:#1f5fbf;--carroTx:#fff;--setup:#e0a100;--setupTx:#1a1300;--ok:#1b7a4b;--bad:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12181e;--card:#1b242c;--ink:#e6ecf1;--mute:#9aa9b5;--line:#34424e;--carro:#5b9cf0;--carroTx:#06182e;--setup:#f0be3c;--setupTx:#1a1300;--ok:#58c58a;--bad:#ff8a80}}
+:root[data-theme="dark"]{--bg:#12181e;--card:#1b242c;--ink:#e6ecf1;--mute:#9aa9b5;--line:#34424e;--carro:#5b9cf0;--carroTx:#06182e;--setup:#f0be3c;--setupTx:#1a1300;--ok:#58c58a;--bad:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.6rem;margin:0 0 4px;letter-spacing:-.01em}
+p.sub{margin:0 0 18px;color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.total{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.total b{font-size:2rem}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0;display:flex}
+.bar i{display:block;height:100%}
+.bar .c{background:var(--carro)}.bar .s{background:var(--setup)}
+.row{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:.95rem}
+.row span b{color:var(--ink)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.grid button{aspect-ratio:1;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:.8rem;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.grid button:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.grid button[data-s="1"]{background:var(--carro);border-color:var(--carro);color:var(--carroTx)}
+.grid button[data-s="2"]{background:var(--setup);border-color:var(--setup);color:var(--setupTx)}
+.grid small{font-size:.6rem;opacity:.85}
+.hint{color:var(--mute);font-size:.9rem;margin:0 0 10px}
+.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+th:last-child,td:last-child{text-align:right}
+tr.now td{font-weight:700;background:color-mix(in srgb,var(--carro) 12%,transparent)}
+.msg{margin:0 0 10px;font-weight:600}
+.goals{display:grid;gap:14px;margin-top:14px}
+.goal .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.goal .pb{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.goal .pb i{display:block;height:100%}
+.goal p{margin:0;color:var(--mute);font-size:.92rem}
+.reset{background:none;border:1px solid var(--line);color:var(--mute);border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>Cartela 2027</h1>
+<p class="sub">100 envelopes de R$ 1 a R$ 100. Meta: R$ 5.050 guardados até dezembro.</p>
+
+<section class="panel" aria-live="polite">
+<div class="total"><b id="tot">R$ 0</b><span>de R$ 5.050</span></div>
+<div class="bar"><i class="c" id="bc"></i><i class="s" id="bs"></i></div>
+<div class="row">
+<span><i class="dot" style="background:var(--carro)"></i>Carro <b id="vc">R$ 0</b></span>
+<span><i class="dot" style="background:var(--setup)"></i>Setup <b id="vs">R$ 0</b></span>
+<span>Faltam <b id="vf">R$ 5.050</b></span>
+</div>
+<div class="goals">
+<div class="goal"><div class="top"><span><i class="dot" style="background:var(--carro)"></i>Carro</span><b id="gc"></b></div><div class="pb"><i id="pc" style="background:var(--carro)"></i></div><p id="nc"></p></div>
+<div class="goal"><div class="top"><span><i class="dot" style="background:var(--setup)"></i>Setup</span><b id="gs"></b></div><div class="pb"><i id="ps" style="background:var(--setup)"></i></div><p id="ns"></p></div>
+</div>
+</section>
+
+<section class="panel">
+<p class="hint">Toque uma vez para guardar no Carro, duas vezes para guardar no Setup, três vezes para desmarcar.</p>
+<div class="grid" id="grid"></div>
+</section>
+
+<section class="panel">
+<p class="msg" id="msg"></p>
+<div class="wrap"><table>
+<thead><tr><th>Mês</th><th>Guardar neste mês</th><th>Meta acumulada</th></tr></thead>
+<tbody id="tb"></tbody>
+</table></div>
+<p class="hint" style="margin-top:10px">Os envelopes grandes ficam mais fáceis em outubro, novembro e dezembro, quando as parcelas terminam. Marque um envelope só depois de transferir o dinheiro para a caixinha.</p>
+</section>
+
+<button class="reset" id="rs" type="button">Limpar cartela</button>
+</main>
+<script>
+(function(){
+var KEY="cartela2027",N=100,GOAL=5050;
+var META_CARRO=2189,META_SETUP=2861,ENTRADA=7000;
+var meses=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+var cum=[270,540,810,1220,1630,2040,2450,2860,3270,3860,4450,5050];
+var st=new Array(N).fill(0);
+try{var raw=localStorage.getItem(KEY);if(raw){var a=JSON.parse(raw);if(Array.isArray(a)&&a.length===N)st=a.map(function(x){return x===1||x===2?x:0})}}catch(e){}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function brl(v){return "R$ "+v.toLocaleString("pt-BR")}
+var grid=document.getElementById("grid");
+for(var i=0;i<N;i++){(function(i){var b=document.createElement("button");b.type="button";b.dataset.i=i;
+b.onclick=function(){st[i]=(st[i]+1)%3;save();paint()};grid.appendChild(b)})(i)}
+var tb=document.getElementById("tb");
+cum.forEach(function(c,i){var tr=document.createElement("tr");tr.id="m"+i;
+var inc=c-(i?cum[i-1]:0);
+tr.innerHTML="<td>"+meses[i]+"</td><td>"+brl(inc)+"</td><td>"+brl(c)+"</td>";tb.appendChild(tr)});
+function paint(){
+var c=0,s=0;
+Array.prototype.forEach.call(grid.children,function(b,i){
+var v=i+1,x=st[i];b.dataset.s=x;
+b.innerHTML=v+(x===1?"<small>Carro</small>":x===2?"<small>Setup</small>":"");
+b.setAttribute("aria-label","Envelope de "+v+" reais"+(x===1?", guardado no Carro":x===2?", guardado no Setup":", não guardado"));
+if(x===1)c+=v;if(x===2)s+=v});
+var t=c+s;
+document.getElementById("tot").textContent=brl(t);
+document.getElementById("vc").textContent=brl(c);
+document.getElementById("vs").textContent=brl(s);
+document.getElementById("vf").textContent=brl(Math.max(GOAL-t,0));
+document.getElementById("bc").style.width=(c/GOAL*100)+"%";
+document.getElementById("bs").style.width=(s/GOAL*100)+"%";
+var fc=Math.max(META_CARRO-c,0),fs=Math.max(META_SETUP-s,0);
+document.getElementById("gc").textContent=brl(c)+" de "+brl(META_CARRO);
+document.getElementById("gs").textContent=brl(s)+" de "+brl(META_SETUP);
+document.getElementById("pc").style.width=Math.min(c/META_CARRO*100,100)+"%";
+document.getElementById("ps").style.width=Math.min(s/META_SETUP*100,100)+"%";
+document.getElementById("nc").textContent=(fc?"Faltam "+brl(fc)+" para a meta da cartela. ":"Meta da cartela batida. ")+(c<ENTRADA?"Para a entrada de "+brl(ENTRADA)+", faltam "+brl(ENTRADA-c)+".":"A entrada de "+brl(ENTRADA)+" está completa.");
+document.getElementById("ns").textContent=fs?"Faltam "+brl(fs)+" para completar o setup.":"Setup completo.";
+var d=new Date(),m=document.getElementById("msg");
+Array.prototype.forEach.call(tb.children,function(r){r.className=""});
+if(d.getFullYear()===2027){var k=d.getMonth();tb.children[k].className="now";
+var meta=cum[k],diff=t-meta;
+m.style.color=diff>=0?"var(--ok)":"var(--bad)";
+m.textContent=diff>=0?"Você está "+brl(diff)+" à frente da meta de "+meses[k]+".":"Faltam "+brl(-diff)+" para a meta acumulada de "+meses[k]+"."}
+else{m.style.color="var(--mute)";m.textContent=d.getFullYear()<2027?"A cartela começa em janeiro de 2027.":"Compare o total com a meta acumulada de cada mês."}}
+var rs=document.getElementById("rs"),armed=false;
+rs.onclick=function(){if(!armed){armed=true;rs.textContent="Toque de novo para apagar tudo";setTimeout(function(){armed=false;rs.textContent="Limpar cartela"},4000);return}
+st=new Array(N).fill(0);save();armed=false;rs.textContent="Limpar cartela";paint()};
+paint();
+})();
+</script>
+</body>
+</html>
